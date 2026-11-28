@@ -166,6 +166,26 @@ void desenhaObjetoExemplo(){
     glPopMatrix();
 }
 
+// MATERIAIS
+
+// material fosco pra quase tudo tipo plastico e pedra
+// brilho fraco e espalhado
+void materialFosco(){
+    GLfloat especular[] = {0.2f, 0.2f, 0.2f, 1.0f};
+
+    glMaterialfv(GL_FRONT_AND_BACK, GL_SPECULAR, especular);
+    glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, 10.0f);
+}
+
+// material da moeda com cara de ouro
+// brilho forte amarelado e bem concentrado
+void materialOuro(){
+    GLfloat especular[] = {1.0f, 0.9f, 0.5f, 1.0f};
+
+    glMaterialfv(GL_FRONT_AND_BACK, GL_SPECULAR, especular);
+    glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, 100.0f);
+}
+
 // ESTANDES
 
 // pedestal e um cubo esticado com 2 de altura
@@ -197,6 +217,7 @@ void desenhaMoeda(float x){
         glTranslatef(0.0f, 0.0f, -0.075f);
 
         glColor3f(1.0f, 0.80f, 0.10f);
+        materialOuro();
 
         // borda da moeda
         gluCylinder(q, 0.5, 0.5, 0.15, 32, 1);
@@ -239,6 +260,9 @@ void desenhaMoeda(float x){
     glPopMatrix();
 
     gluDeleteQuadric(q);
+    
+    // volta pro fosco pra nao deixar o resto brilhando igual ouro
+    materialFosco();
 }
 
 void desenhaObjetosDoMuseu(){
@@ -288,6 +312,42 @@ void configuraLuzesDaCena(){
     //   - componente difusa;
     //   - componente especular.
     // ========================================================
+
+    
+    // uma luz spot embaixo de cada moeda apontando pro console
+    // usa da GL_LIGHT1 ate a GL_LIGHT4 porque a GL_LIGHT0 e a luz geral
+    GLenum luzes[4] = {GL_LIGHT1, GL_LIGHT2, GL_LIGHT3, GL_LIGHT4};
+    float posicoes[4] = {-6.0f, -2.0f, 2.0f, 6.0f};
+
+    // ambiente zero porque a luz geral ja cuida disso
+    GLfloat ambiente[] = {0.0f, 0.0f, 0.0f, 1.0f};
+
+    // difusa e especular amareladas pra combinar com a moeda
+    GLfloat difusa[] = {1.0f, 0.85f, 0.5f, 1.0f};
+    GLfloat especular[] = {1.0f, 0.9f, 0.6f, 1.0f};
+
+    // aponta reto pra baixo
+    GLfloat direcao[] = {0.0f, -1.0f, 0.0f};
+
+    for (int i = 0; i < 4; i++){
+        // logo abaixo da moeda e em cima do pedestal
+        // o 1 no final quer dizer que e uma luz pontual e nao direcional
+        GLfloat posicao[] = {posicoes[i], 4.4f, -4.0f, 1.0f};
+
+        glLightfv(luzes[i], GL_AMBIENT, ambiente);
+        glLightfv(luzes[i], GL_DIFFUSE, difusa);
+        glLightfv(luzes[i], GL_SPECULAR, especular);
+        glLightfv(luzes[i], GL_POSITION, posicao);
+
+        // transforma em spot
+        // cutoff e a abertura do cone em graus
+        // exponent deixa a luz mais forte no meio e mais fraca na borda
+        glLightfv(luzes[i], GL_SPOT_DIRECTION, direcao);
+        glLightf(luzes[i], GL_SPOT_CUTOFF, 30.0f);
+        glLightf(luzes[i], GL_SPOT_EXPONENT, 5.0f);
+
+        glEnable(luzes[i]);
+    }
 }
 
 // CENA PRINCIPAL
@@ -307,6 +367,8 @@ void desenhaCena(){
         glDisable(GL_LIGHTING);
     }
 
+    // comeca tudo com material fosco
+    materialFosco();
     desenhaPiso();
     desenhaParedeFundo();
     desenhaParedeEsquerda();
