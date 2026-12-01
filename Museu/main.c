@@ -57,7 +57,7 @@ void teclado(unsigned char tecla, int x, int y)
     switch (tecla)
     {
         // movimentacao da camera
-        case 'w': case 'W': andaFrente(0.3f); break;
+        case 'w': case 'W': andaFrente(0.3f); break; //se quisewr andar mais rapido é so mudar os parametros, como pra 0.6f
         case 's': case 'S': andaFrente(-0.3f); break;
         case 'a': case 'A': andaLado(-0.3f); break;
         case 'd': case 'D': andaLado(0.3f); break;
@@ -87,7 +87,7 @@ void teclasEspeciais(int tecla, int x, int y)
 {
     switch (tecla)
     {
-        case GLUT_KEY_LEFT: giraCamera(-0.05f, 0.0f); break;
+        case GLUT_KEY_LEFT: giraCamera(-0.05f, 0.0f); break; //girar mais rapido, trocar de 0.05 pra 0.1f
         case GLUT_KEY_RIGHT: giraCamera(0.05f, 0.0f); break;
         case GLUT_KEY_UP: giraCamera(0.0f, 0.05f); break;
         case GLUT_KEY_DOWN: giraCamera(0.0f, -0.05f); break;

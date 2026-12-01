@@ -24,6 +24,8 @@ static float yaw = 0.0f;
 static float pitch = 0.0f;
 
 void inicializaCamera(){
+
+    //posicao inicial da camera, para mudar so alterar aqui
     camX = 0.0f;
     camY = 3.0f;
     camZ = 12.0f;
@@ -58,13 +60,13 @@ void configuraProjecao(int largura, int altura){
 
     if (perspectiva){
         gluPerspective(
-            60.0,
+            60.0, //aqui da pra mudar o campo de visao
             aspecto,
             0.5,
             100.0
         );
     }else{
-        float metadeAltura = 10.0f;
+        float metadeAltura = 10.0f; //zoom na ortografica, com menos aproxima, com mais afasta
         float metadeLargura = metadeAltura * aspecto;
 
         glOrtho(

@@ -24,7 +24,7 @@ void configuraIluminacao()
     GLfloat ambiente[] = {0.20f, 0.20f, 0.20f, 1.0f};
 
     // Luz difusa
-    GLfloat difusa[] = {0.80f, 0.80f, 0.80f, 1.0f};
+    GLfloat difusa[] = {0.80f, 0.80f, 0.80f, 1.0f};// -> passar o 0.8 pra 0.3 escurece a sala
 
     // Luz especular
     GLfloat especular[] = {1.00f, 1.00f, 1.00f, 1.0f};
@@ -60,9 +60,9 @@ void desenhaPiso()
         for (int j = -6; j < 6; j++){
             // se a soma for par usa uma cor e se for impar usa a outra
             if ((i + j) % 2 == 0)
-                glColor3f(0.95f, 0.50f, 0.30f);
+                glColor3f(0.95f, 0.50f, 0.30f); //aqui muda a cor do piso
             else
-                glColor3f(0.15f, 0.60f, 0.65f);
+                glColor3f(0.15f, 0.60f, 0.65f);//aqui muda a cor do piso
 
             float x = i * 2.0f;
             float z = j * 2.0f;
@@ -183,7 +183,7 @@ void materialOuro(){
     GLfloat especular[] = {1.0f, 0.9f, 0.5f, 1.0f};
 
     glMaterialfv(GL_FRONT_AND_BACK, GL_SPECULAR, especular);
-    glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, 100.0f);
+    glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, 100.0f); //passar para 10.0f (brilho espalhado) ou o especular para 0.2
 }
 
 // ESTANDES
@@ -194,8 +194,8 @@ void desenhaPedestal(float x){
     glPushMatrix();
 
         glTranslatef(x, 1.0f, -4.0f);
-        glScalef(1.5f, 2.0f, 1.5f);
-        glColor3f(0.40f, 0.40f, 0.42f);
+        glScalef(1.5f, 2.0f, 1.5f); //aumentar ou diminuir o tamanho do pedestal
+        glColor3f(0.40f, 0.40f, 0.42f);//muda a cor do pedestal
         glutSolidCube(1.0);
 
     glPopMatrix();
@@ -210,13 +210,13 @@ void desenhaMoeda(float x){
     glPushMatrix();
 
         glTranslatef(x, 5.0f, -4.0f);
-        glRotatef(anguloAnimacao, 0.0f, 1.0f, 0.0f);
+        glRotatef(anguloAnimacao, 0.0f, 1.0f, 0.0f); // (anguloAnimacao, 1.0f, 0.0f, 0.0f) FAZ ELA GIRAR EM OUTRO EIXO
 
         // o cilindro nasce em z 0 e cresce pra frente
         // volta metade da espessura pra girar pelo centro
         glTranslatef(0.0f, 0.0f, -0.075f);
 
-        glColor3f(1.0f, 0.80f, 0.10f);
+        glColor3f(1.0f, 0.80f, 0.10f);//muda a cor da moeda
         materialOuro();
 
         // borda da moeda
@@ -296,6 +296,16 @@ void desenhaObjetosDoMuseu(){
         glTranslatef(posicoes[3], 2.0f, -4.0f);
         desenhaSwitch();
     glPopMatrix();
+
+    /*
+    //desenha um objeto novo
+    glPushMatrix();
+        glTranslatef(0.0f, 1.0f, 3.0f);
+        glColor3f(1.0f, 0.0f, 0.0f);
+        glutSolidSphere(0.5, 32, 16); // ou glutSolidCube(1.0)
+    glPopMatrix();
+
+    */
 }
 
 void configuraLuzesDaCena(){
@@ -323,7 +333,7 @@ void configuraLuzesDaCena(){
     GLfloat ambiente[] = {0.0f, 0.0f, 0.0f, 1.0f};
 
     // difusa e especular amareladas pra combinar com a moeda
-    GLfloat difusa[] = {1.0f, 0.85f, 0.5f, 1.0f};
+    GLfloat difusa[] = {1.0f, 0.85f, 0.5f, 1.0f}; // {1, 0, 0, 1} deixa a luz vermelha
     GLfloat especular[] = {1.0f, 0.9f, 0.6f, 1.0f};
 
     // aponta reto pra baixo
@@ -332,7 +342,7 @@ void configuraLuzesDaCena(){
     for (int i = 0; i < 4; i++){
         // logo abaixo da moeda e em cima do pedestal
         // o 1 no final quer dizer que e uma luz pontual e nao direcional
-        GLfloat posicao[] = {posicoes[i], 4.4f, -4.0f, 1.0f};
+        GLfloat posicao[] = {posicoes[i], 4.4f, -4.0f, 1.0f}; //MUDAR O 4.4 DEIXA A LUZ MAIS BAIXA OU MAIS ALTA
 
         glLightfv(luzes[i], GL_AMBIENT, ambiente);
         glLightfv(luzes[i], GL_DIFFUSE, difusa);
@@ -343,10 +353,10 @@ void configuraLuzesDaCena(){
         // cutoff e a abertura do cone em graus
         // exponent deixa a luz mais forte no meio e mais fraca na borda
         glLightfv(luzes[i], GL_SPOT_DIRECTION, direcao);
-        glLightf(luzes[i], GL_SPOT_CUTOFF, 30.0f);
+        glLightf(luzes[i], GL_SPOT_CUTOFF, 30.0f);// MAIS FECHADO : 15; MAIS ABERTO : 60
         glLightf(luzes[i], GL_SPOT_EXPONENT, 5.0f);
 
-        glEnable(luzes[i]);
+        glEnable(luzes[i]); // SE COMENTAR ISSO AQUI DESLIGA AS LUZES DA MOEDA
     }
 }
 
@@ -413,7 +423,8 @@ void atualizaAnimacao(){
     if (!animacaoLigada)
         return;
 
-    anguloAnimacao += 0.1f;
+    //velocidade da moeda
+    anguloAnimacao += 0.1f; //+= 0.1f -> -= 0.1f faz ela girar ao contrario
 
     if (anguloAnimacao >= 360.0f)
         anguloAnimacao -= 360.0f;
