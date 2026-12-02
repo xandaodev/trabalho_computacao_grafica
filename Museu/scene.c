@@ -210,8 +210,7 @@ void desenhaMoeda(float x){
     glPushMatrix();
 
         glTranslatef(x, 5.0f, -4.0f);
-        glRotatef(anguloAnimacao, 0.0f, 1.0f, 0.0f); // (anguloAnimacao, 1.0f, 0.0f, 0.0f) FAZ ELA GIRAR EM OUTRO EIXO
-
+        glRotatef(anguloAnimacao, 0.0f, 1.0f, 0.0f); // eixo de rotação
         // o cilindro nasce em z 0 e cresce pra frente
         // volta metade da espessura pra girar pelo centro
         glTranslatef(0.0f, 0.0f, -0.075f);
